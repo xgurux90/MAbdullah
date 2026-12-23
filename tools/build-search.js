@@ -29,6 +29,9 @@ function build(page, lang) {
     for (const m of section('experience').matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*><bdi>([\s\S]*?)<\/bdi><\/p>/g)) add('role', strip(m[1]).replace(/\s*(Current|حاليًا)$/, ''), strip(m[2]), '#experience');
     for (const m of section('case-studies').matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g)) add('case', strip(m[1]), strip(m[2]), '#case-studies');
 
+    // Guides
+    for (const m of section('insights').matchAll(/<a href="([^"]+)" class="insight[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g)) add('guide', strip(m[2]), strip(m[3]), m[1]);
+
     // Standards mentioned anywhere
     const standards = new Set([...strip(html).matchAll(/NFPA\s?\d+[A-Z]?/g)].map((m) => m[0].replace(/\s+/, ' ')));
     for (const std of standards) add('standard', std, '', '#expertise');

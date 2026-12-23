@@ -8,6 +8,8 @@ Published with GitHub Pages at https://xgurux90.github.io/MAbdullah/
 | `ar.html` | Arabic page |
 | `portfolio.html` | Redirect to `index.html#projects`, kept so old links work |
 | `Mohammad_Abdullah_CV.pdf` | CV offered by the "Download CV" buttons |
+| `*-guide.html`, `*-guide-ar.html` | Technical guides linked from the Insights section |
+| `Mohammad_Abdullah_Capability_Statement*.pdf`, `img/share-*.jpg` | Capability statements and link-preview images, made from `src/print/` |
 | `mohammad-abdullah.vcf` | Contact card offered by "Save Contact" |
 | `sitemap.xml` | For Google Search Console |
 | `manifest.webmanifest`, `sw.js`, `offline.html` | Lets visitors install the site as an app; it opens offline once visited |
@@ -28,6 +30,9 @@ npm run build
 ```
 
 To update the CV, replace `Mohammad_Abdullah_CV.pdf` with a file of the same name.
+
+To change a capability statement or link-preview image, edit its page in `src/print/`, then run
+`node tools/build-print.js` (needs Playwright). This is not part of the automatic build.
 
 ## Optional setup
 
