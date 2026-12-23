@@ -49,7 +49,8 @@
     }
 
     .btn-fire {
-        @apply btn text-white bg-gradient-to-r from-fire to-ember hover:brightness-110;
+        @apply btn bg-gradient-to-r from-[#c81e27] to-[#cc4208] hover:brightness-110;
+        color: #fff;
     }
 
     .btn-ghost {
@@ -57,11 +58,13 @@
     }
 
     .btn-dark {
-        @apply btn text-white bg-steel-900 hover:bg-steel-800;
+        @apply btn bg-steel-900 hover:bg-steel-800;
+        color: #fff;
     }
 
     .btn-whatsapp {
-        @apply btn text-white bg-[#25D366] hover:bg-[#1ebe5b];
+        @apply btn bg-[#0f7a43] hover:bg-[#0c6537];
+        color: #fff;
     }
 
     .card {
@@ -322,7 +325,7 @@
 }
 
 .js .story {
-    height: 320vh;
+    height: 230vh;
 }
 
 .js .story-sticky {
@@ -781,7 +784,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     background: rgba(255, 106, 26, 0.1);
-    color: #c2410c;
+    color: #a23306;
     padding: 0.25rem 0.6rem;
 }
 
@@ -853,7 +856,7 @@
     font-family: 'Barlow Condensed', 'IBM Plex Sans Arabic', sans-serif;
     font-weight: 700;
     letter-spacing: 0.06em;
-    color: #6b7079;
+    color: #5b6069;
 }
 
 .xp-on .xp-viewport {
@@ -889,8 +892,63 @@
     font-size: 0.95rem;
 }
 
-.xp-on .xp-bullets li:nth-child(n + 4) {
-    display: none;
+/* A role with more than three points gets a wider card with two columns */
+.xp-on .xp-card:has(.xp-bullets li:nth-child(4)) {
+    width: 54rem;
+}
+
+.xp-on .xp-card:has(.xp-bullets li:nth-child(4)) .xp-bullets {
+    max-width: none;
+    columns: 2;
+    column-gap: 2rem;
+}
+
+.xp-on .xp-bullets li {
+    break-inside: avoid;
+}
+
+/* Laptop-height screens: tighten the header and cards so everything fits */
+@media (min-width: 1024px) and (max-height: 1000px) {
+    .xp-on .eyebrow {
+        display: none;
+    }
+
+    .xp-on .heading {
+        font-size: 2.25rem;
+        margin-top: 0;
+    }
+
+    .xp-on .xp-rail {
+        margin-top: 1rem;
+    }
+
+    .xp-on .xp-viewport {
+        margin-top: 2.5rem;
+    }
+
+    .xp-on .xp-sticky {
+        padding: 6rem 0 1rem;
+    }
+
+    .xp-on .xp-card {
+        width: 33rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .xp-on .xp-year {
+        font-size: 2.25rem;
+    }
+
+    .xp-on .xp-card h3 {
+        font-size: 1.4rem;
+        margin-top: 0.35rem;
+    }
+
+    .xp-on .xp-card .xp-bullets {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-top: 0.85rem;
+    }
 }
 
 /* ---------- System selector ---------- */
@@ -1543,6 +1601,291 @@
 }
 
 /* Print: a clean, CV-like copy of the page */
+/* ---------- Accent text: darker on light backgrounds, brighter on dark ones, so small text stays readable ---------- */
+:root,
+.light .steel,
+.light .bg-steel-800,
+.light .bg-steel-900,
+.light footer,
+.light #header,
+.light .mobile-bar,
+.light .search-box {
+    --ember-text: #b93a08;
+    --fire-text: #c81e27;
+}
+
+.steel,
+.bg-steel-800,
+.bg-steel-900,
+footer,
+#header,
+.mobile-bar,
+.search-box {
+    --ember-text: #ff6a1a;
+    --fire-text: #ff5a60;
+}
+
+/* Panels that stay dark in the light theme */
+.light .stay-dark {
+    --ember-text: #ff6a1a;
+}
+
+.wa-link {
+    color: #25d366;
+}
+
+.light .wa-link {
+    color: #0f7a43;
+}
+
+/* ---------- Folded lists on phones ---------- */
+.fold-btn {
+    display: none;
+}
+
+@media screen and (max-width: 1023px) {
+    .folded > .fold-item {
+        display: none;
+    }
+
+    .fold-btn {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 0.5rem;
+        min-height: 44px;
+        margin-top: 0.5rem;
+        font-family: 'Barlow Condensed', 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ember-text);
+    }
+
+    [lang="ar"] .fold-btn {
+        letter-spacing: 0;
+    }
+
+    .fold-btn::after {
+        content: '+';
+        font-size: 1.25em;
+        line-height: 1;
+    }
+
+    .fold-btn[aria-expanded="true"]::after {
+        content: '\2212';
+    }
+}
+
+/* ---------- Phones: less empty space between sections ---------- */
+@media screen and (max-width: 1023px) {
+    main > section.pb-24 {
+        padding-bottom: 3.5rem;
+    }
+
+    main > section.py-24 {
+        padding-block: 3.5rem;
+    }
+
+    main > section.angled {
+        padding-block: calc(3.5rem + var(--cut));
+    }
+
+    main > section.angled-top {
+        padding-top: calc(4rem + var(--cut));
+        padding-bottom: 4rem;
+    }
+
+    main .xp-sticky {
+        padding: 3.5rem 0;
+    }
+
+    main .xp-card,
+    [dir="rtl"] main .xp-card {
+        padding-block: 1.25rem;
+    }
+
+    main .xp-card .timeline-dot {
+        top: 2.1rem;
+    }
+
+    main > section h2.mb-12 {
+        margin-bottom: 1.75rem;
+    }
+
+    .js .story {
+        height: 200vh;
+    }
+}
+
+/* ---------- Training list, opened on request ---------- */
+.training > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    padding: 1.25rem 0;
+    border-block: 1px solid rgba(20, 22, 25, 0.15);
+    cursor: pointer;
+    list-style: none;
+}
+
+.training > summary::-webkit-details-marker {
+    display: none;
+}
+
+.training > summary::after {
+    content: '+';
+    margin-inline-start: auto;
+    font: 700 2rem/1 'Barlow Condensed', sans-serif;
+    color: var(--ember-text);
+}
+
+.training[open] > summary::after {
+    content: '\2212';
+}
+
+.training > summary + * {
+    margin-top: 1.5rem;
+}
+
+/* ---------- WhatsApp messages that open ready-written ---------- */
+.quick-msg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.quick-msg .icon {
+    color: var(--ember-text);
+}
+
+.quick-msg:hover {
+    border-color: #ff6a1a;
+    background: rgba(255, 106, 26, 0.12);
+}
+
+.light .quick-msg {
+    color: #141619;
+    border-color: rgba(20, 22, 25, 0.25);
+}
+
+.icon.theme-moon,
+.light .icon.theme-sun {
+    display: none;
+}
+
+.light .icon.theme-moon {
+    display: inline-block;
+}
+
+/* Standard numbers read left to right but sit on the right in Arabic */
+[dir="rtl"] .tag[dir="ltr"],
+[dir="rtl"] .eyebrow[dir="ltr"] {
+    text-align: right;
+}
+
+/* ---------- Guide pages ---------- */
+.guide {
+    max-width: 46rem;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: #454a52;
+}
+
+.guide > * + * {
+    margin-top: 1.25rem;
+}
+
+.guide h2 {
+    margin-top: 3rem;
+    font-family: 'Barlow Condensed', 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: #141619;
+}
+
+.guide strong {
+    color: #141619;
+}
+
+.guide ul,
+.guide ol {
+    padding-inline-start: 1.4rem;
+    list-style: disc;
+}
+
+.guide ol {
+    list-style: decimal;
+}
+
+.guide li + li {
+    margin-top: 0.6rem;
+}
+
+.guide li::marker {
+    color: #b93a08;
+    font-weight: 700;
+}
+
+.guide .table-wrap {
+    overflow-x: auto;
+}
+
+.guide table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+    background: #fff;
+}
+
+.guide th,
+.guide td {
+    padding: 0.8rem 1rem;
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(20, 22, 25, 0.1);
+}
+
+.guide thead th {
+    background: #141619;
+    color: #fff;
+}
+
+.guide tbody th {
+    font-weight: 600;
+    color: #141619;
+}
+
+.guide .takeaway {
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border-inline-start: 4px solid #ff6a1a;
+    color: #141619;
+}
+
+.guide .sources {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(20, 22, 25, 0.15);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.guide a {
+    color: #b93a08;
+    text-decoration: underline;
+}
+
 @media print {
     @page { margin: 14mm; }
 
